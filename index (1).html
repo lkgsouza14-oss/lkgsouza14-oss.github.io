@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feliz Aniversário!</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    font-family: Georgia, "Segoe UI", serif;
+    background: #2b2233;
+    overflow: hidden;
+  }
+
+  .book {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    perspective: 1500px;
+  }
+
+  .page {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+    opacity: 0;
+    transform: rotateY(90deg);
+    transform-origin: left center;
+    transition: transform 0.7s ease, opacity 0.7s ease;
+    pointer-events: none;
+    backface-visibility: hidden;
+  }
+
+  .page.active {
+    opacity: 1;
+    transform: rotateY(0deg);
+    pointer-events: auto;
+  }
+
+  .page.flipped {
+    transform: rotateY(-90deg);
+  }
+
+  /* Página 1 - lilás */
+  .page-1 {
+    background: #c9a7eb;
+    color: #3d1a4f;
+  }
+  .page-1 h1 {
+    font-size: 1.7rem;
+    line-height: 1.4;
+    margin-bottom: 36px;
+    max-width: 340px;
+  }
+  .choices {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Páginas com foto - creme */
+  .page-photo {
+    background: #fdf6f0;
+    color: #4a2340;
+  }
+  .page-photo img {
+    width: 88%;
+    max-width: 360px;
+    max-height: 52vh;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 6px solid #fff;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+    margin-bottom: 22px;
+  }
+  .page-photo p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    max-width: 360px;
+    margin-bottom: 26px;
+  }
+
+  /* Página 7 - vermelha */
+  .page-7 {
+    background: radial-gradient(circle at center, #c4162a 0%, #7a0012 100%);
+    color: #fff;
+  }
+  .page-7 svg {
+    width: 240px;
+    max-width: 70%;
+    margin-bottom: 24px;
+  }
+  .page-7 h2 {
+    font-size: 1.5rem;
+    line-height: 1.5;
+    max-width: 340px;
+  }
+
+  /* Botões */
+  .btn {
+    font-family: inherit;
+    font-size: 1rem;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: transform 0.15s ease;
+    background: #fff;
+    color: #3d1a4f;
+  }
+  .btn:active { transform: scale(0.95); }
+  .btn-sim { background: #6b3fa0; color: #fff; }
+  .btn-nao { background: #fff; color: #3d1a4f; }
+  #no {
+    position: relative;
+  }
+  #no.fixed {
+    position: fixed;
+    z-index: 10;
+    transition: left 0.3s ease, top 0.3s ease;
+  }
+</style>
+</head>
+<body>
+
+<div class="book">
+
+  <!-- Página 1 -->
+  <section class="page page-1 active" id="p1">
+    <h1>Feliz Aniversário! Você é incrível, especial e amável! Você quer saber mais?</h1>
+    <div class="choices">
+      <button class="btn btn-sim" id="yes">Sim</button>
+      <button class="btn btn-nao" id="no">Não</button>
+    </div>
+  </section>
+
+  <!-- Página 2 -->
+  <section class="page page-photo" id="p2">
+    <img src="fotos/foto1.jpg" alt="Foto 1">
+    <p>Você é esforçada e forte. Mesmo doente, estava de pé ajudando nos afazeres. "É minha obrigação"? Não, não é. Você faz isso porque quer, é uma opção, e isso é belo. O seu esforço dá frutos, e sua força e caráter são uma prova disso.</p>
+    <button class="btn" data-next>Virar página ›</button>
+  </section>
+
+  <!-- Página 3 -->
+  <section class="page page-photo" id="p3">
+    <img src="fotos/foto2.jpg" alt="Foto 2">
+    <p>Você é muito estudiosa e aprende o que estuda. "Mas eu não lembro de tudo!" Não precisa: basta uma pequena revisão para trazer tudo de volta à tona, tanto que, sempre que faço uma pergunta, você prontamente responde. É, sim, muito inteligente, e faz por merecer todo o sucesso que tem e ainda terá.</p>
+    <button class="btn" data-next>Virar página ›</button>
+  </section>
+
+  <!-- Página 4 -->
+  <section class="page page-photo" id="p4">
+    <img src="fotos/foto3.jpg" alt="Foto 3">
+    <p>Você já me disse que acha que tem a espiritualidade fraca, mas ela é muito mais forte do que pensa. Ninguém fraco consegue entregar, de coração, as conquistas a Deus. Se buscar na memória, vai perceber que está sempre bendizendo; já se tornou algo natural, e isso é lindo.</p>
+    <button class="btn" data-next>Virar página ›</button>
+  </section>
+
+  <!-- Página 5 -->
+  <section class="page page-photo" id="p5">
+    <img src="fotos/foto4.jpg" alt="Foto 4">
+    <p>Você é carinhosa, linda, católica, tem uma energia contagiante, é engraçada, talentosa e inteligente, tem os olhos mais lindos que já vi, deixa minha mente em branco, faz crochê, pinta unha... Enfim, o que não faltam são motivos para gostar de você.</p>
+    <button class="btn" data-next>Virar página ›</button>
+  </section>
+
+  <!-- Página 6 -->
+  <section class="page page-photo" id="p6">
+    <img src="fotos/foto5.jpg" alt="Foto 5">
+    <p>Você cuida dos seus, ama sua mãe e sua avó, é carinhosa, ama os animais e tem um coração lindo.</p>
+    <button class="btn" data-next>Virar página ›</button>
+  </section>
+
+  <!-- Página 7 -->
+  <section class="page page-7" id="p7">
+    <svg viewBox="0 0 300 230" xmlns="http://www.w3.org/2000/svg" aria-label="Buquê de lírios e rosas vermelhas">
+      <!-- hastes -->
+      <path d="M150 220 Q140 160 150 110" stroke="#2e7d32" stroke-width="4" fill="none"/>
+      <path d="M150 220 Q120 170 95 130" stroke="#2e7d32" stroke-width="4" fill="none"/>
+      <path d="M150 220 Q180 170 205 130" stroke="#2e7d32" stroke-width="4" fill="none"/>
+      <path d="M150 220 Q160 180 225 160" stroke="#2e7d32" stroke-width="3" fill="none"/>
+      <path d="M150 220 Q140 180 75 165" stroke="#2e7d32" stroke-width="3" fill="none"/>
+      <!-- folhas -->
+      <ellipse cx="125" cy="190" rx="14" ry="6" fill="#43a047" transform="rotate(-30 125 190)"/>
+      <ellipse cx="178" cy="190" rx="14" ry="6" fill="#43a047" transform="rotate(30 178 190)"/>
+      <!-- lírios (brancos) -->
+      <g transform="translate(150 60)">
+        <g fill="#fff8f6" stroke="#f3d6e0" stroke-width="1">
+          <ellipse cx="0" cy="-22" rx="10" ry="22"/>
+          <ellipse cx="0" cy="-22" rx="10" ry="22" transform="rotate(60)"/>
+          <ellipse cx="0" cy="-22" rx="10" ry="22" transform="rotate(120)"/>
+          <ellipse cx="0" cy="-22" rx="10" ry="22" transform="rotate(180)"/>
+          <ellipse cx="0" cy="-22" rx="10" ry="22" transform="rotate(240)"/>
+          <ellipse cx="0" cy="-22" rx="10" ry="22" transform="rotate(300)"/>
+        </g>
+        <circle r="5" fill="#e0a800"/>
+      </g>
+      <g transform="translate(100 105) scale(0.8)">
+        <g fill="#fff8f6" stroke="#f3d6e0" stroke-width="1">
+          <ellipse cx="0" cy="-22" rx="10" ry="22"/>
+          <ellipse cx="0" cy="-22" rx="10" ry="22" transform="rotate(60)"/>
+          <ellipse cx="0" cy="-22" rx="10" ry="22" transform="rotate(120)"/>
+          <ellipse cx="0" cy="-22" rx="10" ry="22" transform="rotate(180)"/>
+          <ellipse cx="0" cy="-22" rx="10" ry="22" transform="rotate(240)"/>
+          <ellipse cx="0" cy="-22" rx="10" ry="22" transform="rotate(300)"/>
+        </g>
+        <circle r="5" fill="#e0a800"/>
+      </g>
+      <g transform="translate(200 105) scale(0.8)">
+        <g fill="#fff8f6" stroke="#f3d6e0" stroke-width="1">
+          <ellipse cx="0" cy="-22" rx="10" ry="22"/>
+          <ellipse cx="0" cy="-22" rx="10" ry="22" transform="rotate(60)"/>
+          <ellipse cx="0" cy="-22" rx="10" ry="22" transform="rotate(120)"/>
+          <ellipse cx="0" cy="-22" rx="10" ry="22" transform="rotate(180)"/>
+          <ellipse cx="0" cy="-22" rx="10" ry="22" transform="rotate(240)"/>
+          <ellipse cx="0" cy="-22" rx="10" ry="22" transform="rotate(300)"/>
+        </g>
+        <circle r="5" fill="#e0a800"/>
+      </g>
+      <!-- rosas vermelhas -->
+      <g transform="translate(75 160)">
+        <circle r="18" fill="#d0021b"/>
+        <path d="M-8 0 Q0 -10 8 0 Q0 8 -8 0" fill="none" stroke="#8b0a1c" stroke-width="2"/>
+      </g>
+      <g transform="translate(225 160)">
+        <circle r="18" fill="#d0021b"/>
+        <path d="M-8 0 Q0 -10 8 0 Q0 8 -8 0" fill="none" stroke="#8b0a1c" stroke-width="2"/>
+      </g>
+      <g transform="translate(150 140)">
+        <circle r="22" fill="#e3132e"/>
+        <path d="M-10 0 Q0 -14 10 0 Q0 10 -10 0" fill="none" stroke="#8b0a1c" stroke-width="2"/>
+      </g>
+      <g transform="translate(120 175)">
+        <circle r="15" fill="#d0021b"/>
+      </g>
+      <g transform="translate(182 175)">
+        <circle r="15" fill="#d0021b"/>
+      </g>
+    </svg>
+    <h2>Feliz aniversário, minha princesa, meu anjo, minha flor! Você é incrível!</h2>
+  </section>
+
+</div>
+
+<script>
+  const pages = [...document.querySelectorAll('.page')];
+  let cur = 0;
+
+  function show(i) {
+    cur = i;
+    pages.forEach((p, k) => {
+      p.classList.toggle('active', k === cur);
+      p.classList.toggle('flipped', k < cur);
+    });
+  }
+
+  function next() {
+    if (cur < pages.length - 1) show(cur + 1);
+  }
+
+  document.querySelectorAll('[data-next]').forEach(b => b.addEventListener('click', next));
+
+  const yes = document.getElementById('yes');
+  const no = document.getElementById('no');
+  let lastCorner = -1;
+
+  yes.addEventListener('click', next);
+
+  function moveNo() {
+    const pad = 12;
+    const w = no.offsetWidth;
+    const h = no.offsetHeight;
+    const corners = [
+      [pad, pad],
+      [window.innerWidth - w - pad, pad],
+      [pad, window.innerHeight - h - pad],
+      [window.innerWidth - w - pad, window.innerHeight - h - pad]
+    ];
+    let c;
+    do { c = Math.floor(Math.random() * corners.length); } while (c === lastCorner);
+    lastCorner = c;
+    no.classList.add('fixed');
+    no.style.left = corners[c][0] + 'px';
+    no.style.top = corners[c][1] + 'px';
+  }
+
+  no.addEventListener('click', moveNo);
+  no.addEventListener('touchstart', e => { e.preventDefault(); moveNo(); }, { passive: false });
+
+  show(0);
+</script>
+
+</body>
+</html>
